@@ -1,0 +1,1 @@
+"""Stockd FastAPI backend."""

@@ -1,0 +1,140 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-brand: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+
+  /* Forest green — primary brand colour */
+  --color-fresh-50: #f2f6f3;
+  --color-fresh-100: #e6ede8;
+  --color-fresh-200: #d3ddd6;
+  --color-fresh-300: #b3c4b9;
+  --color-fresh-400: #7f9b8b;
+  --color-fresh-500: #3f6b57;
+  --color-fresh-600: #1b4332;
+  --color-fresh-700: #163829;
+  --color-fresh-800: #112c20;
+  --color-fresh-900: #0c2018;
+
+  /* Neutral text / hairlines with a slight green cast */
+  --color-ink-50: #f3f5f4;
+  --color-ink-100: #e8ece9;
+  --color-ink-200: #d6dcd8;
+  --color-ink-300: #b6beb9;
+  --color-ink-400: #8f9a94;
+  --color-ink-500: #6b7871;
+  --color-ink-600: #4a5750;
+  --color-ink-700: #34413a;
+  --color-ink-800: #222d27;
+  --color-ink-900: #14201a;
+
+  --color-surface: #f6f8f6;
+  --color-card: #ffffff;
+  --color-warn: #96660d;
+  --color-danger: #b3372b;
+  /* Orange period in the wordmark */
+  --color-brand-dot: #f26b21;
+  /* Scan viewfinder corners */
+  --color-scan: #c9e64a;
+
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 0.875rem;
+
+  /* Flat surfaces — separation comes from hairlines, not shadows */
+  --shadow-sm: 0 0 #0000;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink-900);
+  background: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.font-brand {
+  font-family: var(--font-brand);
+}
+
+.text-brand-dot {
+  color: var(--color-brand-dot);
+}
+
+@layer components {
+  /* Screen titles */
+  .page-title {
+    @apply font-display text-[28px] leading-tight font-semibold tracking-tight text-fresh-600 md:text-4xl;
+  }
+  .page-sub {
+    @apply mt-1.5 text-sm text-ink-500 md:mt-2 md:text-base;
+  }
+
+  /* Small uppercase labels ("INVENTORY / 06", "DIRECTION") */
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.08em] text-ink-500;
+  }
+
+  /* Underlined form fields */
+  .field {
+    @apply w-full rounded-none border-0 border-b border-fresh-200 bg-transparent px-0 py-2 text-base text-ink-900 outline-none transition-colors placeholder:text-ink-300 focus:border-fresh-600 disabled:opacity-50;
+  }
+  .field-lg {
+    @apply text-2xl font-medium tracking-tight;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex w-full items-center justify-center gap-2 rounded-xl bg-fresh-600 px-4 py-3.5 text-sm font-medium text-white transition-colors hover:bg-fresh-700 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-fresh-200 bg-white px-4 py-3 text-sm font-medium text-fresh-600 transition-colors hover:bg-fresh-50 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium text-ink-600 transition-colors hover:bg-fresh-100 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* Hairline-bordered surface */
+  .card {
+    @apply rounded-2xl border border-fresh-100 bg-white;
+  }
+
+  /* IN / OUT style segmented control */
+  .segmented {
+    @apply grid grid-flow-col auto-cols-fr gap-1 rounded-xl border border-fresh-200 bg-white p-1;
+  }
+  .segmented > button {
+    @apply rounded-lg px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-ink-500 transition-colors;
+  }
+  .segmented > button[aria-pressed='true'] {
+    @apply bg-fresh-600 text-white;
+  }
+
+  /* Small status pill */
+  .pill {
+    @apply inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold;
+  }
+}

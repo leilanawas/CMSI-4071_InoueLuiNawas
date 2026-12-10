@@ -1,0 +1,43 @@
+# Env / secrets — never commit
+.env
+.env.local
+frontend/.env
+backend/.env
+*.pem
+
+# Python
+backend/.venv/
+hardware/raspberry_pi/.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / IDE / Cursor agent junk
+.DS_Store
+.idea/
+.vscode/
+*.swp
+.agents/
+.cursor/
+skills-lock.json
+
+# Misc
+coverage/
+.turbo/
+*.pt
+*-pi-update.zip
+
+# Generated class docs (keep .md; skip bulky exports)
+docs/sdd-architecture.pdf
+docs/sdd-architecture.docx
+docs/
