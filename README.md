@@ -6,6 +6,44 @@
 
 Stockd is an Artificial Intelligence (AI) powered smart refrigerator inventory system. It tracks what goes into and out of your refrigerator, warns you before food expires, and suggests recipes based on what you currently have.
 
+## Quick Start: Run the YOLO Camera Tracker
+
+This is the main part of the project. You need Python 3.11 or 3.12 and a webcam. The website does not need to be running on your computer.
+
+**Windows (PowerShell or Command Prompt):**
+
+```powershell
+cd hardware\raspberry_pi
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements-yolo.txt
+python yolo_inout.py --camera 0 --show --no-sync
+```
+
+**Mac / Linux:**
+
+```bash
+cd hardware/raspberry_pi
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-yolo.txt
+python yolo_inout.py --camera 0 --show --no-sync
+```
+
+- `--no-sync` runs detection without logging in. To send results to the live site, remove `--no-sync`, then enter your Stockd account email and password when prompted. Create the account at [https://stockd.masonlui.com](https://stockd.masonlui.com) first.
+- The first run downloads the YOLO model (`yolov8n.pt`) automatically. The install is large because it includes PyTorch.
+- Press `q` in the preview window to quit.
+
+### How the Camera Tracker Works
+
+1. **Finds food.** YOLOv8 looks at each camera frame and finds food and drink items, such as bottles, apples, bananas, and carrots. It only knows the object types in its built-in list, so some foods, like milk cartons or eggs, may not be detected.
+2. **Follows each item and tracks its size.** ByteTrack keeps the same label on an item from frame to frame, even when it moves. For each item, the tracker records how big its box is over time.
+3. **Waits before counting.** An item must hold still briefly before the tracker decides anything. This stops an item that is just passing by from being counted.
+4. **Decides IN or OUT from size.** The tracker compares the box size at the start of the item's path with the size at the end. If the box gets bigger, the item is moving toward the camera, which counts as **IN**. If it gets smaller, the item is moving away, which counts as **OUT**. Only when the size barely changes does it fall back to up-and-down movement in the frame. Use `--flip-dir` if the directions are reversed for your camera.
+5. **Counts each visit once.** The same item is not counted again until it leaves and comes back.
+6. **Updates the inventory.** On **IN**, the item's quantity goes up by 1, or the item is added if it's new. On **OUT**, the quantity goes down by 1, and the item is removed when it reaches 0. If an item isn't in the inventory, an OUT does nothing and prints a message.
+7. **Shows a preview.** The window shows the detected boxes, the running IN and OUT counts, and a status line.
+
 ## Which Camera Should I Use?
 
 There are three ways to add food to Stockd. Pick the one that fits what you have:
