@@ -1,0 +1,176 @@
+
+Documentation Feedback ~ Deliverable #5
+Software Design Document ~ Detailed Design
+CMSI 4071 Fall 2026
+==========================================
+
+DETAILED CSC AND CSU DESCRIPTIONS:
+   Strengths
+      Clearly identifies all eight CSCs.
+      Provides a useful CSC-to-CSU mapping table.
+      Maintains separation among image capture, recognition, inventory
+         management, persistence, notifications, and recipes.
+      Correctly identifies React components, services, and modules as
+         software units rather than treating everything as a class.
+      Distinguishes current browser-based capture from the planned Raspberry
+         Pi hardware integration.
+   Suggestions
+      The CSC-to-CSU decomposition is incomplete.
+      Several listed CSUs receive no individual descriptions, including
+         InventoryPage, Layout, the inventory service, Supabase helpers,
+         and the OpenCV hardware prototype.
+      Expiration Management is represented primarily by fields rather than
+         a clearly defined software unit.
+      Include explicit dependencies among CSUs.
+      Distinguish implemented, planned, and optional units.
+      Provide a CSC-to-CSU hierarchy diagram.
+
+DETAILED CLASS DESCRIPTIONS:
+   Strengths
+      Provides fourteen numbered class and software-unit descriptions.
+      Includes responsibilities, fields, and major operations.
+      Uses tables to organize important data.
+      Covers both frontend and backend responsibilities.
+      Includes important data-transfer models.
+   Suggestions
+      Several descriptions are functional summaries rather than detailed
+         class specifications.
+      Include complete method signatures and return types.
+      Define preconditions and postconditions.
+      Specify exceptions and error behavior.
+      Include invariants for stateful classes.
+      Provide complete algorithms for important operations.
+      Add descriptions for the omitted software units.
+
+DETAILED INTERFACE DESCRIPTIONS:
+   Strengths
+      Identifies five major communication boundaries.
+      Clearly distinguishes JSON and multipart requests.
+      Includes authentication and deployment considerations.
+      Supports both mock and production configurations.
+   Suggestions
+      The interface descriptions are at slightly too high a level.
+      Include complete request and response schemas.
+      Define some error codes and error-response formats.
+      Specify timeouts and retry policies.
+      Include interface preconditions and postconditions.
+      Add representative request and response examples.
+
+DETAILED DATA STRUCTURE DESCRIPTIONS:
+   Strengths
+      Includes six important data structures.
+      Uses field tables with types and descriptions.
+      Clearly separates analysis and confirmation data.
+      Includes dashboard and recipe structures.
+      Documents multipart uploads and authentication tokens.
+   Suggestions
+      Add a consolidated data dictionary.
+      Define required and optional fields consistently.
+      Specify validation constraints.
+      Include complete JSON examples.
+      Define schema versioning.
+      Add structures for scan sessions and inventory events.
+
+DETAILED DESIGN DIAGRAMS:
+   Strengths
+      Includes five complementary diagram views.
+      Covers use cases, classes, sequences, activities, and packages.
+      Diagrams align with the primary scan workflow.
+      Good visual separation of major components.
+   Suggestions
+      Add a scan-session state diagram.
+      Include detailed failure-path sequences.
+      Add diagrams for notifications and recipes.
+      Improve UML notation consistency.
+      Cross-reference diagrams from the relevant class descriptions.
+
+DATABASE DESIGN AND DESCRIPTION:
+   Strengths
+      Clearly identifies Supabase PostgreSQL as persistent storage.
+      Includes a migration-file reference.
+      Distinguishes mock and production storage.
+      Provides an ER diagram.
+      Describes access and security responsibilities.
+   Suggestions
+      Expand the database design beyond the overview.
+      Include complete table definitions.
+      Define transaction and concurrency behavior.
+      Clarify schema migration and rollback.
+      Include backup and recovery procedures.
+      Explain how mock data maps to persistent records.
+
+
+----------------------------------------------
+OVERALL ASSESSMENT:
+   Category                          Points
+   CSC/CSU Descriptions:                1 of  2
+   Class Descriptions:                  2 of  3
+   Interface Descriptions:            2.9 of  3
+   Data structure Descriptions:         1 of  1
+   Design diagrams:                     4 of  4
+   Database design/descriptions:        2 of  2
+                                     ===========
+   Subtotal                          12.9 of 15
+   ------------------------------------------------------
+   Total Percentage:  12.9/15 = 86% which is a B
+
+OVERALL ASSESSMENT
+Overall Rating: Good Detailed SDD
+
+The detailed SDD is well organized and demonstrates a solid understanding
+of software decomposition, interface design, data modeling, and database
+architecture.  It provides useful descriptions of the major software units,
+their responsibilities, important fields, and operations.
+
+The strongest aspects are the separation of recognition from inventory
+confirmation, interchangeable recognition providers, shared API interfaces
+for manual and automatic capture, mock-versus-persistent storage, and the
+database ER diagram.
+
+The principal weakness is insufficient implementation-level precision.
+Many descriptions identify what components do without specifying their
+algorithms, method contracts, validation rules, state transitions, or
+exceptional behavior.
+
+A particularly important concern is that the design permits automatic
+confirmation in LiveTrackPage, potentially contradicting the stated
+requirement that users review and approve changes before inventory
+modification.
+
+The document demonstrates solid software design skills, particularly in
+recognition-provider abstraction, scan processing, user confirmation,
+data modeling, and database organization.
+
+The strongest sections are:
+   Recognition Providers
+   Recognition Service
+   ScanPage and LiveTrackPage
+   AnalyzeResponse and ConfirmRequest
+   Detailed Class and Sequence Diagrams
+   Database ER Diagram
+
+The highest-Priority Improvements could be:
+   Ensure LiveTrack never bypasses required user confirmation.
+   Complete descriptions of missing CSUs.
+   Specify the reconciliation algorithm precisely.
+   Define scan-session validation and confirmation atomicity.
+   Define expiration-alert and recipe-matching algorithms.
+
+The most important technical concern is the relationship between
+recognition, reconciliation, and inventory confirmation.  Detection results
+are inherently uncertain, and a missing detection does not necessarily
+mean an item was removed.  The design should therefore ensure that proposed
+removals are conservative, user-confirmed, and protected against stale
+inventory snapshots.
+
+The shared recognition API and review-before-update architecture provide a
+strong foundation.  Completing the behavioral specifications and resolving
+the automatic-confirmation concern would substantially improve the detailed
+design.
+
+Overall, this is a good senior capstone submission with clear architectural
+thinking.  It needs a bit greater implementation-level precision before it
+can be considered a complete detailed SDD so that it can be given to a
+programming/implementation group.
+
+Otherwise, though, VERY nice job on this document!
